@@ -23,10 +23,10 @@ sequenceDiagram
     M->>GH: Squash-merge
     M->>GH: Create release with tag vX.Y.Z on main
     GH->>RW: push tag v*
-    RW->>RW: Fail unless the tag is on main
+    RW->>RW: Fail unless the tag is on main and CHANGELOG.md has the version
+    RW->>RW: dotnet test, dotnet pack -p:Version=X.Y.Z (all packages)
     RW-->>M: Waits for "nuget" environment approval
     M->>RW: Approve
-    RW->>RW: dotnet test, dotnet pack -p:Version=X.Y.Z (all packages)
     RW->>NG: NuGet/login trades the GitHub OIDC token for a 1-hour key
     RW->>NG: dotnet nuget push (skip duplicates)
 ```
