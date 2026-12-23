@@ -44,3 +44,4 @@ sequenceDiagram
 - The CLA must be signed before a contribution is merged.
 - The `nuget` environment needs a maintainer's approval. No API key is stored.
 - A version on nuget.org cannot be deleted, only unlisted.
+- After a release is published, the `issues` workflow comments the version on every issue fixed in it and closes them.
