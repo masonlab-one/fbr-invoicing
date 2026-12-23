@@ -1,0 +1,23 @@
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: /dotnet
+    schedule:
+      interval: weekly
+    # One pull request a week for every NuGet update, so related bumps (xunit and its runner) land together.
+    groups:
+      nuget:
+        patterns: ["*"]
+    ignore:
+      # The library deliberately builds on the oldest supported Microsoft.Extensions.* line (10.0) so apps on
+      # .NET 10 and 11 can both use it. A major bump would force newer packages on every consumer: raise the
+      # floor by hand, only when an old .NET goes out of support. Patch and minor updates still come through.
+      - dependency-name: "Microsoft.Extensions.*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns: ["*"]
