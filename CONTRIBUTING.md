@@ -8,6 +8,8 @@ Thanks for helping. A few rules keep this SDK trustworthy:
 4. **CLA.** Before your first PR is merged, the CLA Assistant bot asks you to sign the [Contributor License Agreement](CLA.md) with one click. You keep your copyright and stay credited; the CLA lets the project keep its licensing options open.
 5. **Public API.** The public surface is tracked in each package's `PublicAPI.Shipped.txt` and `PublicAPI.Unshipped.txt`. A build fails if you add, change or remove a public member without updating them (run `dotnet format analyzers --diagnostics RS0016` to add new entries). Removing or changing a shipped entry is a breaking change.
 6. **Changelog.** Add a line under `[Unreleased]` in `CHANGELOG.md`.
+7. **Link the issue.** Write `For #16` on its own line in the pull request, not `Fixes #16`: an issue closes when the
+   release with its fix is published, not at merge.
 
 ## Reporting security issues
 
