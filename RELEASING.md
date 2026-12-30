@@ -1,6 +1,7 @@
 # Releasing
 
-How a change reaches nuget.org. All three packages are released together, with the same version.
+How a change reaches nuget.org and npm. The three .NET packages are released together, with the same version, on `v*`
+tags. The TypeScript package (`typescript/`) has its own version, changelog and `npm-v*` tags.
 
 ## Flow
 
@@ -45,3 +46,13 @@ sequenceDiagram
 - The `nuget` environment needs a maintainer's approval. No API key is stored.
 - A version on nuget.org cannot be deleted, only unlisted.
 - After a release is published, the `issues` workflow comments the version on every issue fixed in it and closes them.
+
+## TypeScript package (npm)
+
+1. In `typescript/`, set `version` in `package.json` and rename `[Unreleased]` in `typescript/CHANGELOG.md` to that
+   version and date, with a fresh `[Unreleased]`. Run `npm run api` and commit `etc/` if the public API changed.
+2. Merge that change to `main`, then create a GitHub release with tag `npm-vX.Y.Z` on `main`.
+3. The `release-npm` workflow fails unless the tag is on `main`, matches `typescript/package.json` and has a changelog
+   section. It runs lint, tests, build, the API report check and `publint`, then waits for the `npm` environment
+   approval and publishes with npm trusted publishing (no token stored) and a provenance statement. A pre-release
+   (`npm-v1.2.0-rc.1`) goes to the `next` dist-tag.

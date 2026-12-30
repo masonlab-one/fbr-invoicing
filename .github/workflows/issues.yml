@@ -9,7 +9,7 @@ on:
   push:
     branches: [main]
   workflow_run:
-    workflows: [release]
+    workflows: [release, release-npm]
     types: [completed]
   workflow_dispatch:
 permissions: {}

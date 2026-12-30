@@ -1,0 +1,73 @@
+{
+  "name": "@masonlab/fbr-digital-invoicing",
+  "version": "0.1.0",
+  "description": "Unofficial TypeScript SDK for FBR Digital Invoicing (Pakistan): invoice types and an offline validator that catches the mistakes FBR rejects, tested against the same conformance kit as the .NET SDK.",
+  "keywords": [
+    "fbr",
+    "pral",
+    "digital-invoicing",
+    "e-invoicing",
+    "sales-tax",
+    "pakistan",
+    "invoice",
+    "validation"
+  ],
+  "license": "MIT OR Apache-2.0",
+  "author": "MasonLab",
+  "homepage": "https://docs.masonlab.one/packages/fbr-invoicing/",
+  "bugs": "https://github.com/masonlab-one/fbr-invoicing/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/masonlab-one/fbr-invoicing.git",
+    "directory": "typescript"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/public-api.d.ts",
+      "default": "./dist/public-api.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.map",
+    "CHANGELOG.md",
+    "LICENSE-MIT",
+    "LICENSE-APACHE",
+    "NOTICE"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "api": "api-extractor run -c api-extractor.json",
+    "api:update": "api-extractor run --local -c api-extractor.json",
+    "lint:package": "publint --strict && attw --pack . --profile esm-only",
+    "prepack": "node scripts/copy-licences.mjs"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.6",
+    "@eslint/js": "^10.0.1",
+    "@microsoft/api-extractor": "^7.61.0",
+    "@types/node": "^24.19.5",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.2",
+    "publint": "^0.3.25",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  }
+}
