@@ -14,6 +14,18 @@ updates:
       # floor by hand, only when an old .NET goes out of support. Patch and minor updates still come through.
       - dependency-name: "Microsoft.Extensions.*"
         update-types: ["version-update:semver-major"]
+  # The TypeScript package in typescript/: one pull request a week for every npm update.
+  - package-ecosystem: npm
+    directory: /typescript
+    schedule:
+      interval: weekly
+    groups:
+      npm:
+        patterns: ["*"]
+    ignore:
+      # Type definitions follow the Node.js major CI and releases run on (24).
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:

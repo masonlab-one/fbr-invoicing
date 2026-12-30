@@ -24,7 +24,7 @@ Every sales-tax-registered business in Pakistan must report invoices to FBR in r
 | `MasonLab.Fbr.DigitalInvoicing.Qr` | Dependency-free QR code, version 2 (25 x 25) as FBR requires, as SVG or PNG. |
 | `MasonLab.Fbr.DigitalInvoicing.Testing` | In-process fake FBR server for development and tests, no PRAL token needed. |
 
-A TypeScript SDK on the same conformance kit is planned.
+A TypeScript SDK on the same conformance kit is in development in [`typescript/`](https://github.com/masonlab-one/fbr-invoicing/tree/main/typescript) (`@masonlab/fbr-digital-invoicing`, not published yet).
 
 ## Quick start
 

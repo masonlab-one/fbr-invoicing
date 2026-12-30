@@ -27,3 +27,42 @@ jobs:
         with:
           name: packages
           path: artifacts/*.nupkg
+  typescript:
+    runs-on: ubuntu-latest
+    # Pull requests from forks get a read-only token and no secrets; this job needs neither.
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: typescript
+    steps:
+      - uses: actions/checkout@v7
+      - name: Package links point at the docs site
+        run: |
+          grep -q '"homepage": "https://docs.masonlab.one/packages/fbr-invoicing/"' package.json || { echo "::error::homepage in typescript/package.json must be https://docs.masonlab.one/packages/fbr-invoicing/"; exit 1; }
+          grep -qF "https://docs.masonlab.one/packages/fbr-invoicing/" README.md || { echo "::error::typescript/README.md must link https://docs.masonlab.one/packages/fbr-invoicing/"; exit 1; }
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: typescript/package-lock.json
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run typecheck
+      # Unit tests, and the conformance tests against ../kit (the same scenarios and vectors as the .NET tests).
+      - run: npm test
+      - run: npm run build
+      - run: npm run api
+      - run: npm run lint:package
+      - run: mkdir -p artifacts && npm pack --pack-destination artifacts
+      - name: The packed package installs and loads
+        run: |
+          consumer="$RUNNER_TEMP/consumer"
+          mkdir -p "$consumer" && (cd "$consumer" && npm init -y > /dev/null && npm install --no-audit --no-fund "$GITHUB_WORKSPACE"/typescript/artifacts/*.tgz)
+          (cd "$consumer" && node --input-type=module -e "import('@masonlab/fbr-digital-invoicing').then(() => console.log('loaded'))")
+          (cd "$consumer" && node -e "require('@masonlab/fbr-digital-invoicing'); console.log('require works')")
+      - uses: actions/upload-artifact@v7
+        with:
+          name: npm-package
+          path: typescript/artifacts/*.tgz

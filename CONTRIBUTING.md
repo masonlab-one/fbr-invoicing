@@ -6,9 +6,10 @@ Thanks for helping. A few rules keep this SDK trustworthy:
 2. **Cite FBR.** When a rule comes from the FBR spec, a sandbox response, or an SRO, say which in the PR.
 3. **No real data.** Never commit real NTNs, CNICs, tokens or customer invoices.
 4. **CLA.** Before your first PR is merged, the CLA Assistant bot asks you to sign the [Contributor License Agreement](CLA.md) with one click. You keep your copyright and stay credited; the CLA lets the project keep its licensing options open.
-5. **Public API.** The public surface is tracked in each package's `PublicAPI.Shipped.txt` and `PublicAPI.Unshipped.txt`. A build fails if you add, change or remove a public member without updating them (run `dotnet format analyzers --diagnostics RS0016` to add new entries). Removing or changing a shipped entry is a breaking change.
-6. **Changelog.** Add a line under `[Unreleased]` in `CHANGELOG.md`.
-7. **Link the issue.** Write `For #16` on its own line in the pull request, not `Fixes #16`: an issue closes when the
+5. **Public API.** In .NET, the public surface is tracked in each package's `PublicAPI.Shipped.txt` and `PublicAPI.Unshipped.txt`. A build fails if you add, change or remove a public member without updating them (run `dotnet format analyzers --diagnostics RS0016` to add new entries). Removing or changing a shipped entry is a breaking change. In TypeScript, the surface is the API report `typescript/etc/fbr-digital-invoicing.api.md`: run `npm run api:update` and commit it.
+6. **Changelog.** Add a line under `[Unreleased]` in `CHANGELOG.md` (.NET) or `typescript/CHANGELOG.md` (TypeScript).
+7. **Same rules in every SDK.** A validator rule keeps the same rule id (such as `DI-HDR-001`) and FBR error code in every language, so both SDKs report the same thing for the same invoice.
+8. **Link the issue.** Write `For #16` on its own line in the pull request, not `Fixes #16`: an issue closes when the
    release with its fix is published, not at merge.
 
 ## Reporting security issues
@@ -20,6 +21,14 @@ See [SECURITY.md](SECURITY.md). Please don't open a public issue.
 ```sh
 cd dotnet
 dotnet test
+```
+
+TypeScript (Node.js 24 in CI, 22.14 or later to use the package):
+
+```sh
+cd typescript
+npm ci
+npm test && npm run lint && npm run typecheck && npm run format:check
 ```
 
 The QR encoder's output is also checked by decoding it with an independent reader (OpenCV) before releases.
