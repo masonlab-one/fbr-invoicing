@@ -24,7 +24,7 @@ sequenceDiagram
     M->>GH: Squash-merge
     M->>GH: Create release with tag vX.Y.Z on main
     GH->>RW: push tag v*
-    RW->>RW: Fail unless the tag is on main and CHANGELOG.md has the version
+    RW->>RW: Release check: version name, tag on main, CHANGELOG.md, pre-release mark
     RW->>RW: dotnet test, dotnet pack -p:Version=X.Y.Z (all packages)
     RW-->>M: Waits for "nuget" environment approval
     M->>RW: Approve
@@ -32,12 +32,20 @@ sequenceDiagram
     RW->>NG: dotnet nuget push (skip duplicates)
 ```
 
+## Version names
+
+`1.2.0-preview.1` for a test build, `1.2.0-rc.1` when only fixes will follow, then `1.2.0`. The
+[release check](https://github.com/masonlab-one/.github/tree/main/release-check) refuses any other name before anything
+is built.
+
 ## Before tagging
 
 1. Move entries from each package's `PublicAPI.Unshipped.txt` to `PublicAPI.Shipped.txt` (previews may keep them).
 2. Rename `[Unreleased]` in `CHANGELOG.md` to the version and date, and add a fresh `[Unreleased]`.
-3. Keep the `-preview` suffix until the kit is verified against the live FBR sandbox.
-4. Merge that change to `main`, then create the GitHub release.
+3. Stay on previews until the kit is verified against the live FBR sandbox. After `0.1.0-preview` comes
+   `0.1.0-preview.1`.
+4. Merge that change to `main`, then create the GitHub release. Tick **Set as a pre-release** for a preview or release
+   candidate.
 
 ## Guards
 
